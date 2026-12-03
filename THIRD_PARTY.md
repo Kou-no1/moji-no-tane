@@ -6,7 +6,7 @@ The basic 92 kana stroke paths are from KanjiVG by Ulrich Apel (copyright 2009â€
 - Intermediate extraction: https://github.com/funclosure/kanakana-strokes
 - License: Creative Commons Attribution-ShareAlike 3.0 Unported, https://creativecommons.org/licenses/by-sa/3.0/
 - Legal code: https://creativecommons.org/licenses/by-sa/3.0/legalcode
-- Modifications: converted JSON shape to JavaScript data, generated voiced/semi-voiced and small kana models by scaling/translating base shapes and adding accent strokes. The base kana stroke paths and their derived variants are licensed under CC BY-SA 3.0. The app UI and original non-kana models are separate from the KanjiVG data.
+- Modifications: converted JSON shape to JavaScript data, replaced all 73 generated voiced/semi-voiced/small kana models with original stroke paths directly extracted from the corresponding KanjiVG SVG files (v1.1.0). The kana stroke paths and any derived variants are licensed under CC BY-SA 3.0. The app UI and original non-kana models are separate from the KanjiVG data.
 - Attribution appears in the app and on printed worksheets.
 
 ## QR Code Generator

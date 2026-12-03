@@ -17,3 +17,8 @@ test("guided practice stage 2",()=>assert.equal(C.record({},C.score([a],[a]),fal
 test("same-day independent stage 3",()=>{const r=C.record({},C.score([a],[a]),true,"2026-12-01");assert.equal(C.record(r,C.score([a],[a]),true,"2026-12-01").stage,3)});
 test("two independent days stage 4",()=>{const r=C.record({},C.score([a],[a]),true,"2026-12-01");assert.equal(C.record(r,C.score([a],[a]),true,"2026-12-02").stage,4)});
 test("daily review avoids already practiced",()=>{assert.equal(C.recommend(["あ","い"],{"あ":{stage:2,last:"2026-12-01",lastScore:90}},"2026-12-01",1)[0],"い")});
+
+const P=require("../plus.js");
+test("all 73 formerly approximate kana now have native paths",()=>{for(const strokes of Object.values(D.strokes))assert.ok(strokes.every(p=>!p.t));});
+test("atlas has 46 cards and 45 original illustrations",()=>{assert.equal(P.rows.length,46);assert.equal(Object.keys(P.art).length,45);for(const [c,w,id] of P.rows){assert.ok(D.strokes[c]);assert.ok([...w].every(ch=>D.strokes[ch]),w);assert.ok(P.illustration(id).includes("<svg"),id)}});
+test("30 lessons cover 46 kana and 9 pen exercises",()=>{assert.equal(P.lessons.length,30);assert.equal(P.pen.length,9);const ids=new Set(P.pen.map(p=>p.id));const chars=new Set(P.lessons.flatMap(l=>l.chars));for(const c of D.normalH)assert.ok(chars.has(c),c);for(const id of ids)assert.ok(chars.has(id),id);for(const c of chars)assert.ok(D.strokes[c]||ids.has(c),c)});
